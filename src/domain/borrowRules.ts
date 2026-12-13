@@ -65,7 +65,7 @@ export function returnItem(items: readonly Equipment[], id: number): Equipment[]
   if (target.status !== "borrowed") {
     throw new Error("อุปกรณ์ชิ้นนี้ไม่ได้ถูกยืมอยู่");
   }
-  return items.map((item) {
+  return items.map((item): Equipment =>{
     if (item.id !== id) return item;
     const { borrowedBy, ...rest } = item;
     return { ...rest, status: "available" };
